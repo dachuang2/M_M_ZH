@@ -23,10 +23,10 @@ def main():
             shutil.copytree(package / directory, standalone / directory)
         (standalone / 'output').mkdir()
         for name in ('original-ammj-rev1.gba', 'dialogue-v55-index.json', build.CATALOG_SHEET, build.COVERAGE_REPORT,
-                 f'output/{build.STEM}55.gba'):
+                 f'output/{build.BASE_STEM}.gba'):
             shutil.copy2(package / name, standalone / name)
         assert {file.name for file in standalone.rglob('*.tsv')} == {build.CATALOG_SHEET}
-        assert {file.name for file in standalone.rglob('*.gba')} == {'original-ammj-rev1.gba', f'{build.STEM}55.gba'}
+        assert {file.name for file in standalone.rglob('*.gba')} == {'original-ammj-rev1.gba', f'{build.BASE_STEM}.gba'}
         script = standalone / 'tools/build_translation.py'
         sheet = temp / 'translation.tsv'
         command(script, 'export', sheet, '--full')

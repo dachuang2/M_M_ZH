@@ -4,17 +4,17 @@
 
 請先準備合法取得、未經修改的日文原版 ROM。
 
-用 [Flips](https://github.com/Sir-Walrus/Flips/releases/tag/v198) 將 [v55 BPS](output/momotarou-zh-tw-basho-dialogue-fixed-v55.bps) 套用到該 ROM，輸出到新檔案。只套用補丁不需要 Python。
+用 [Flips](https://github.com/Sir-Walrus/Flips/releases/tag/v198) 將 [v55 BPS](output/momotarou-zh-tw-v55%28wdc%29.bps) 套用到該 ROM，另存為 `momotarou-zh-tw-v55(wdc).gba`。只套用補丁不需要 Python，也不需要事先準備 v55 GBA。
 
 ## 修改譯文
 
 開啟 UTF-8 的[譯文總表](translation-v55-mask-parts.tsv)，**只改 `zh_tw`**，保留其他欄位與原有的換行、翻頁及變數標記，例如 `<LINE>`、`<WAIT_PAGE>`、`<%s>`。祭典卡名稱、地點和顯示日期分別在 `card-001`、`card-001-region`、`card-001-date` 等列；改譯不會改變遊戲內日期。
 
-這不是全遊戲的對話覆蓋率；可能未翻譯的內容會保留在v55原狀。
+[覆蓋盤點](dialogue-coverage-v55.json)可用來查稿對應的總表 ID。這可能不是全遊戲的對話覆蓋率；未支援的內容會保留日文原狀。不要手動修改盤點檔，建置時仍會讀取它。
 
 ## 建置與驗證
 
-需要 Python 3.12 和套件內的 Flips，不需安裝 Python 套件。請保留完整套件，包括日文原版、v55 GBA 底本、譯文總表及盤點資料。從本資料夾執行：
+需要 Python 3.12 和套件內的 Flips，不需安裝 Python 套件。請保留完整套件，包括日文原版、譯文總表及盤點資料，並將套用補丁產生的 `momotarou-zh-tw-v55(wdc).gba` 放在 `output/` 作為底本。從本資料夾執行：
 
 ```powershell
 python -B tools/build_translation.py build translation-v55-mask-parts.tsv release-v56 --version 56 --full

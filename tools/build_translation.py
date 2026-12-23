@@ -18,6 +18,7 @@ import vwf_translation as vwf
 
 PACKAGE = Path(__file__).resolve().parents[1]
 STEM = 'momotarou-zh-tw-basho-dialogue-fixed-v'
+BASE_STEM = 'momotarou-zh-tw-v55(wdc)'
 BASE_SHA = 'f1fa90abef80b2b406525062f1a16c840013a1a1df87a267f71d5a15aa973df5'
 SOURCE_CRC = 0xBF0523D1
 FIELDS = ('id', 'category', 'context', 'v55', 'zh_tw')
@@ -1313,7 +1314,7 @@ def replace_rewards(source, changes):
 
 
 def read_base():
-    base = (PACKAGE / 'output' / f'{STEM}55.gba').read_bytes()
+    base = (PACKAGE / 'output' / f'{BASE_STEM}.gba').read_bytes()
     if hashlib.sha256(base).hexdigest() != BASE_SHA:
         raise ValueError('expected the released v55 ROM')
     return base
@@ -1381,7 +1382,8 @@ def main():
         if TITLE_PROMPT_ID in changes:
             base = replace_title_prompt(base, changes[TITLE_PROMPT_ID])
         args.output.mkdir()
-        rom = args.output / f'{STEM}{args.version}.gba'
+        stem = BASE_STEM if args.version == 55 else f'{STEM}{args.version}'
+        rom = args.output / f'{stem}.gba'
         bps = rom.with_suffix('.bps')
         with rom.open('xb') as stream:
             stream.write(base)
